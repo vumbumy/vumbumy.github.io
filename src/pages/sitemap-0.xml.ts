@@ -11,11 +11,13 @@ export const GET: APIRoute = async ({ site }) => {
     const changed = post.data.updated ?? post.data.published;
     return changed > date ? changed : date;
   }, new Date("2026-01-01"));
+  // Homepage topic index added on this date.
+  const homeUpdated = new Date(Math.max(latest.getTime(), Date.parse("2026-12-17T17:38:00Z")));
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   const absolute = (path: string) => new URL(`${base}${path}`, site).href;
   const entries: Array<{ path: string; lastmod?: Date; ko?: string; en?: string }> = [
-    { path: "/", lastmod: latest, ko: "/", en: "/en/" },
-    { path: "/en/", lastmod: latest, ko: "/", en: "/en/" },
+    { path: "/", lastmod: homeUpdated, ko: "/", en: "/en/" },
+    { path: "/en/", lastmod: homeUpdated, ko: "/", en: "/en/" },
     { path: "/about/", ko: "/about/", en: "/en/about/" },
     { path: "/en/about/", ko: "/about/", en: "/en/about/" },
     { path: "/archive/", lastmod: latest, ko: "/archive/", en: "/en/archive/" },

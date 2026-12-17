@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import TopicIndex from "../../components/TopicIndex.astro";
 import PostCard from "../../components/PostCard.astro";
 import { SITE_EN } from "../../config";
 import { sortPosts } from "../../lib/posts";
@@ -32,6 +33,7 @@ const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL :
     <div class="post-list">
       {latestPosts.map((post) => <PostCard post={post} href={`${base}en/posts/${post.id}/`} lang="en" />)}
     </div>
-    {posts.length > latestPosts.length && <p class="archive-cta"><a href={`${base}en/archive/`}>See all posts <span aria-hidden="true">→</span></a></p>}
   </section>
+  <TopicIndex posts={posts.slice(latestPosts.length)} lang="en" />
+  {posts.length > latestPosts.length && <p class="archive-cta"><a href={`${base}en/archive/`}>See all posts <span aria-hidden="true">→</span></a></p>}
 </BaseLayout>

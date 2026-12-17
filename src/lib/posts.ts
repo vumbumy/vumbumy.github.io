@@ -7,6 +7,11 @@ export function tagSlug(tag: string) {
 }
 
 const readingPaths: Record<string, string[]> = {
+  "2026-08-06-move-internal-bots-safely": ["2026-11-08-account-access-lifecycle", "2026-11-06-turn-team-tools-into-operated-services", "2026-08-10-remove-deploy-access-after-automation"],
+  "2026-10-18-fast-screens-and-launch-estimates": ["2026-11-08-ai-builders-and-centralized-decisions", "2026-11-06-turn-team-tools-into-operated-services", "2026-08-13-make-verification-the-product"],
+  "2026-08-15-vault-reflection-dbc5d0d9-756c4171": ["2026-08-24-vault-reflection-f3363722-e8fc5f98", "2026-08-23-measure-ai-adoption-by-outcomes"],
+  "2026-08-23-measure-ai-adoption-by-outcomes": ["2026-11-11-pausing-daily-ai-retrospectives", "2026-08-24-vault-reflection-f3363722-e8fc5f98"],
+  "2026-11-08-ai-builders-and-centralized-decisions": ["2026-11-11-pausing-daily-ai-retrospectives", "2026-08-12-shift-from-ai-factory-to-active-enablement", "2026-10-18-fast-screens-and-launch-estimates"],
   "2026-08-27-design-self-service-with-guardrails": ["2026-08-13-make-verification-the-product", "2026-08-10-remove-deploy-access-after-automation", "2026-11-06-turn-team-tools-into-operated-services"],
   "2026-08-13-make-verification-the-product": ["2026-08-14-govern-vibe-coding-by-risk", "2026-08-27-design-self-service-with-guardrails", "2026-11-06-turn-team-tools-into-operated-services"],
   "2026-08-10-remove-deploy-access-after-automation": ["2026-08-13-make-verification-the-product", "2026-08-27-design-self-service-with-guardrails", "2026-11-06-turn-team-tools-into-operated-services"],

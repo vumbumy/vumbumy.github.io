@@ -101,7 +101,7 @@ def check(dist, site, base):
             if target.netloc == urlsplit(home).netloc and target.path.startswith(urlsplit(home).path):
                 queue.append((target._replace(query='', fragment='').geturl(), depth + 1))
     depths = [seen.get(local(url)) for url in posts]
-    assert all(depth is not None and depth <= 2 for depth in depths), 'Article unreachable within two links'
+    assert all(depth is not None and depth == 1 for depth in depths), 'Article missing a direct homepage link'
     print(json.dumps({'articles': len(posts), 'sitemap_urls': len(locations),
                       'rss_languages': 2, 'max_article_depth': max(depths),
                       'canonical_and_hreflang': 'passed', 'site': home}))
